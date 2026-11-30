@@ -1,7 +1,7 @@
-name: Domain migration browser preflight
+name: Verify live PauseAI Toronto domain migration
 on:
   push:
-    branches: [verify/pauseai-to-preflight]
+    branches: [verify/pauseai-to-live]
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,19 @@ jobs:
         working-directory: .github/migration-check
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify the release from a second network
-        run: python3 scripts/site_tools.py verify --commit f2364f4 --url https://c1f2fc87.pauseaitoronto.pages.dev
+        run: python3 scripts/site_tools.py verify --commit f2364f4 --url https://pauseai.to
+      - name: Verify permanent redirects over HTTP and HTTPS
+        run: |
+          python3 - <<'PYTEST'
+          import subprocess
+          for domain in ["pauseaitoronto.info", "www.pauseaitoronto.info", "www.pauseai.to"]:
+              for scheme in ["http", "https"]:
+                  for path in ["/", "/write-to-your-mp?riding=beaches-east-york&utm_source=migration", "/missing-cutover-page"]:
+                      source = f"{scheme}://{domain}{path}"
+                      observed = subprocess.check_output(["curl", "-sS", "--max-time", "15", "-o", "/dev/null", "-w", "%{http_code} %{redirect_url}", source], text=True)
+                      assert observed == "301 https://pauseai.to" + path, (source, observed)
+                      print(source, observed)
+          PYTEST
       - name: Exercise desktop and mobile visitor flows
         working-directory: .github/migration-check
-        run: node flows.cjs https://c1f2fc87.pauseaitoronto.pages.dev
+        run: node flows.cjs https://pauseai.to
