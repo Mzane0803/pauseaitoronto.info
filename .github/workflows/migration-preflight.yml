@@ -1,0 +1,22 @@
+name: Domain migration browser preflight
+on:
+  push:
+    branches: [verify/pauseai-to-preflight]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install locked browser test dependencies
+        working-directory: .github/migration-check
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the release from a second network
+        run: python3 scripts/site_tools.py verify --commit f2364f4 --url https://c1f2fc87.pauseaitoronto.pages.dev
+      - name: Exercise desktop and mobile visitor flows
+        working-directory: .github/migration-check
+        run: node flows.cjs https://c1f2fc87.pauseaitoronto.pages.dev
