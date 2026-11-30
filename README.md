@@ -1,9 +1,9 @@
-# pauseaitoronto.info
+# PauseAI Toronto
 
 PauseAI Toronto’s website: plain HTML, CSS and JavaScript. No framework, application build or visitor tracking.
 
-- Main website: https://pauseaitoronto.info
-- Alternate address: https://www.pauseaitoronto.info
+- Canonical website after cutover: https://pauseai.to
+- Redirects after cutover: https://pauseaitoronto.info, https://www.pauseaitoronto.info, and https://www.pauseai.to
 - Cloudflare address: https://pauseaitoronto.pages.dev
 - Hosting and DNS target: Cloudflare’s free plan. GoDaddy remains the registrar.
 - Source: this repository, branch main. Hosting targets are in deploy-config.json.
@@ -16,7 +16,7 @@ After editing and reviewing the files, run this one command from this folder:
 ./deploy "Describe the change"
 ```
 
-It checks the site, safely commits recognised changes, packages only committed public files, pushes main, waits for GitHub’s independent checks, publishes to Cloudflare Pages, and verifies the exact release over HTTPS on all three addresses. It never force-pushes or silently merges remote changes. A failed check prevents publication. It refuses another branch, merge conflicts, unknown files or a remote main with commits missing locally.
+It checks the site, safely commits recognised changes, packages only committed public files, pushes main, waits for GitHub’s independent checks, publishes to Cloudflare Pages, and verifies the exact release over HTTPS on Pages and the canonical address, then checks the redirects. It never force-pushes or silently merges remote changes. A failed check prevents publication. It refuses another branch, merge conflicts, unknown files or a remote main with commits missing locally.
 
 The command uses the existing GitHub CLI and Wrangler logins. No hosting token is stored in this public repository or GitHub. It uses pinned Wrangler 4.160.0 from the local installation or cache, and falls back to npx on a new machine. The Cloudflare project already exists: do not use Wrangler’s --force flag.
 

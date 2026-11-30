@@ -3,5 +3,6 @@
   "project": "pauseaitoronto",
   "wrangler_version": "4.160.0",
   "pages_url": "https://pauseaitoronto.pages.dev",
-  "public_urls": ["https://pauseaitoronto.info", "https://www.pauseaitoronto.info"]
+  "public_urls": ["https://pauseai.to"],
+  "redirect_hosts": ["pauseaitoronto.info", "www.pauseaitoronto.info", "www.pauseai.to"]
 }
