@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import time
+from urllib.parse import urljoin
 
 from site_tools import ROOT, check, git, is_public, package, verify
 
@@ -36,6 +37,27 @@ def wrangler_command(version):
     return [tool("npx"), "--yes", "wrangler@" + version]
 
 
+def verify_release(commit, config):
+    for url in [config["pages_url"], *config["public_urls"]]:
+        verify(commit, url)
+    canonical = config["public_urls"][0]
+    for host in config["redirect_hosts"]:
+        for scheme in ("http", "https"):
+            for path in ("/", "/about?migration=check", "/assets/site.css?migration=check"):
+                source = f"{scheme}://{host}{path}"
+                output = run(tool("curl"), "--silent", "--show-error", "--max-time", "15",
+                             "--output", os.devnull, "--write-out", "%{http_code}\n%{redirect_url}",
+                             source, capture=True)
+                parts = output.splitlines()
+                if len(parts) != 2 or parts[0] not in {"301", "308"} or urljoin(source, parts[1]) != canonical + path:
+                    raise ValueError(f"Expected a permanent redirect from {source} to {canonical}{path}. Received {output!r}.")
+        print(f"Permanent redirects verified for {host}.", flush=True)
+    missing = run(tool("curl"), "--silent", "--show-error", "--max-time", "15", "--output", os.devnull,
+                  "--write-out", "%{http_code}", canonical + "/migration-check-missing-page", capture=True)
+    if missing != "404":
+        raise ValueError(f"The missing-page check returned {missing} on {canonical}.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("message", nargs="?", help="Plain-language description of the change")
@@ -47,10 +69,8 @@ def main():
         check()
         return
     config = json.loads((ROOT / "deploy-config.json").read_text())
-    urls = [config["pages_url"], *config["public_urls"]]
     if args.status:
-        for url in urls:
-            verify("HEAD", url)
+        verify_release("HEAD", config)
         return
     if not args.message or not args.message.strip():
         parser.error('Use ./deploy "Describe the change", ./deploy --check or ./deploy --status.')
@@ -101,8 +121,7 @@ def main():
                 print("CLOUDFLARE DEPLOYED. Verifying public files over HTTPS…", flush=True)
                 for attempt in range(6):
                     try:
-                        for url in urls:
-                            verify(commit, url)
+                        verify_release(commit, config)
                         return
                     except (ValueError, OSError) as error:
                         if attempt == 5:
