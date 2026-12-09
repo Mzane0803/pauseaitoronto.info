@@ -92,7 +92,7 @@ The MP page looks up the riding for a postal code with Open North's Represent AP
 | Team bios, photos, links | `about.html`, the section with `id="team"`. Photos are square JPEGs in `assets/img/`. |
 | Board and donation policies | `about.html`, from `id="governance"` down |
 | Theory of change, milestones, track record | `about.html` |
-| Donation amounts and checkout links | `donate.html`, the JSON inside `<script id="give-data">`. Each monthly amount has its own Stripe payment link; all one-off amounts share one link. The links are created in the Stripe dashboard under Payment Links. |
+| Card donations | One-time and monthly choices use the national donation page with `?gift=once` or `?gift=monthly-25`. The national site selects the Stripe link and shows its other giving options when a link is unavailable. |
 | e-Transfer address, major-gifts email, Manifund link | `donate.html` |
 | MPs and ridings (snapshot of 16 Nov 2026) | `write-to-your-mp.html`: the list of buttons and the JSON inside `<script id="riding-data">`. The letter text is in `assets/mp.js`. |
 | Photo wall on the home page | `index.html`, the two `wall-track` rows: colour photographs on top, black-and-white below. Each list appears twice so the loop has no gap. Images are `assets/img/w-*.jpg`, 680 px tall, any width. |

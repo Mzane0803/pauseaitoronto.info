@@ -136,8 +136,7 @@ def check():
             errors.append(f"{source}: missing published target: {ref}")
         elif url.fragment and name in pages:
             fragment = unquote(url.fragment)
-            dynamic = name == "donate.html" and fragment in {"once", "monthly"}
-            if fragment not in pages[name].ids and not dynamic:
+            if fragment not in pages[name].ids:
                 errors.append(f"{source}: missing anchor: {ref}")
 
     node = shutil.which("node") or next((str(path) for path in (Path("/usr/local/bin/node"), Path("/opt/homebrew/bin/node")) if path.is_file()), None)
@@ -155,12 +154,6 @@ def check():
             if kind in {"application/json", "application/ld+json"}:
                 try:
                     data = json.loads(body)
-                    if attrs.get("id") == "give-data":
-                        links = [data["once"], *data["monthly"].values()]
-                        if not data["monthly"] or not data["onceAmounts"] or "25" not in data["monthly"] or 50 not in data["onceAmounts"]:
-                            raise ValueError("donation defaults are absent from the available amounts")
-                        if any(urlsplit(link).scheme != "https" or urlsplit(link).netloc != "donate.stripe.com" or not urlsplit(link).path.strip("/") for link in links):
-                            raise ValueError("checkout links must use https://donate.stripe.com/…")
                     if attrs.get("id") == "riding-data":
                         slugs = [row["slug"] for row in data]
                         if len(set(slugs)) != len(slugs) or sorted(slugs) != sorted(page.slugs):
@@ -169,7 +162,14 @@ def check():
                     errors.append(f"{name}: invalid {attrs.get('id', kind)}: {error}")
             elif not attrs.get("src") and body.strip() and kind in {"", "text/javascript", "module"}:
                 scripts.append((name + " inline script", body))
-        for data_id in ({"give-data"} if name == "donate.html" else {"riding-data"} if name == "write-to-your-mp.html" else set()):
+        if name == "donate.html":
+            choices = ["once", *(f"monthly-{amount}" for amount in (5, 10, 25, 50, 100, 250))]
+            for choice in choices:
+                if f"https://pauseai.ca/en/donate?gift={choice}" not in page.refs:
+                    errors.append(f"donate.html: missing national donation choice {choice}")
+            if any(urlsplit(ref).hostname in {"buy.stripe.com", "donate.stripe.com"} for ref in page.refs):
+                errors.append("donate.html: manage card checkout links on the national donation page")
+        for data_id in ({"riding-data"} if name == "write-to-your-mp.html" else set()):
             if not any(attrs.get("id") == data_id for attrs, _ in page.scripts):
                 errors.append(name + ": missing " + data_id)
     for name, path in files.items():
