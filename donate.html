@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Donate · PauseAI Toronto</title>
-<meta name="description" content="Give monthly or once to PauseAI Toronto.">
+<meta name="description" content="Support the Toronto chapter through PauseAI Canada.">
 <link rel="canonical" href="https://pauseai.to/donate">
 <meta name="theme-color" content="#FF9416">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="PauseAI Toronto">
 <meta property="og:locale" content="en_CA">
 <meta property="og:title" content="Donate to PauseAI Toronto">
-<meta property="og:description" content="Give monthly or once to PauseAI Toronto.">
+<meta property="og:description" content="Support the Toronto chapter through PauseAI Canada.">
 <meta property="og:url" content="https://pauseai.to/donate">
 <meta property="og:image" content="https://pauseai.to/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -77,15 +77,18 @@
 
   <div class="don-right">
     <div class="giver" id="giver">
-      <div class="tabs" role="tablist" aria-label="How often">
-        <button class="tab" type="button" role="tab" id="tab-monthly" aria-selected="true" aria-controls="amounts" data-mode="monthly"><b>Monthly</b><span>Card</span></button>
-        <button class="tab" type="button" role="tab" id="tab-once" aria-selected="false" aria-controls="amounts" data-mode="once" tabindex="-1"><b>One-off</b><span>Card · Apple Pay · Google Pay</span></button>
+      <h2>Donate to PauseAI Canada</h2>
+      <p>Choose a one-time gift or a monthly amount in Canadian dollars.</p>
+      <a id="once" class="pill pill-ink pill-lg giver-go" href="https://pauseai.ca/en/donate?gift=once">Give once</a>
+      <h3 id="monthly" class="label giver-label">Give monthly</h3>
+      <div class="actions" aria-label="Monthly gifts in Canadian dollars">
+        <a class="pill pill-line" href="https://pauseai.ca/en/donate?gift=monthly-5" aria-label="Give C$5 per month">C$5</a>
+        <a class="pill pill-line" href="https://pauseai.ca/en/donate?gift=monthly-10" aria-label="Give C$10 per month">C$10</a>
+        <a class="pill pill-line" href="https://pauseai.ca/en/donate?gift=monthly-25" aria-label="Give C$25 per month">C$25</a>
+        <a class="pill pill-line" href="https://pauseai.ca/en/donate?gift=monthly-50" aria-label="Give C$50 per month">C$50</a>
+        <a class="pill pill-line" href="https://pauseai.ca/en/donate?gift=monthly-100" aria-label="Give C$100 per month">C$100</a>
+        <a class="pill pill-line" href="https://pauseai.ca/en/donate?gift=monthly-250" aria-label="Give C$250 per month">C$250</a>
       </div>
-      <p class="label giver-label" id="amount-label">Choose an amount</p>
-      <div class="chips" id="amounts" role="radiogroup" aria-labelledby="amount-label"></div>
-      <a class="pill pill-ink pill-lg giver-go" id="give-btn" href="https://donate.stripe.com/9B6bJ3gApg9ObpK6sx4Rq03">Donate C$25 a month</a>
-      <p class="fine giver-fine">Cancel a monthly gift any time by emailing <a href="mailto:team@pauseaitoronto.info">team@pauseaitoronto.info</a>.</p>
-      <noscript><p class="fine giver-fine">One-off gift: <a href="https://donate.stripe.com/9B6cN76ZP4r651m5ot4Rq00">choose your own amount</a>.</p></noscript>
     </div>
 
   </div>
@@ -156,7 +159,5 @@
 </section>
 
 <script src="assets/site.js?v=7b4845e1f9" defer></script>
-<script type="application/json" id="give-data">{"once": "https://donate.stripe.com/9B6cN76ZP4r651m5ot4Rq00", "onceAmounts": [10, 25, 50, 100, 250, 500, 1000], "monthly": {"5": "https://donate.stripe.com/14AfZjfwl6ze1Pa6sx4Rq01", "10": "https://donate.stripe.com/bJe4gB3ND4r69hCaIN4Rq02", "25": "https://donate.stripe.com/9B6bJ3gApg9ObpK6sx4Rq03", "50": "https://donate.stripe.com/dRmfZj3ND6ze1Pa8AF4Rq04", "100": "https://donate.stripe.com/00weVf83T2iY3Xi3gl4Rq05", "250": "https://donate.stripe.com/14A8wR6ZPe1GctO2ch4Rq06"}}</script>
-<script src="assets/donate.js?v=e13f0abc8b" defer></script>
 </body>
 </html>
